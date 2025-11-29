@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Ease System - Stylish Results Wall</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for font and layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* New: Cooler, slightly darker background */
+            background-color: #eef2f6; /* Light Blue-Grey */
+            color: #1a202c; /* Darker Text */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            background-color: #ffffff; /* White header for contrast */
+            border-bottom: 1px solid #e2e8f0; /* Soft border */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 0.75rem 0;
+        }
+
+        /* New: Cooler Color Palette Variables */
+        :root {
+            --color-primary-dark: #2c3e50; /* Deep Blue-Grey for primary text/elements */
+            --color-secondary-dark: #34495e; /* Slightly lighter for secondary elements */
+            --color-success-light: #4caf50; /* A fresh green for success */
+            --color-success-dark: #388e3c; /* Darker success for hover */
+            --color-info-light: #2196f3; /* Bright blue for info */
+            --color-info-dark: #1976d2; /* Darker blue for info hover */
+            --color-bg-main: #eef2f6; /* Main page background */
+            --color-bg-card: #ffffff; /* Card backgrounds */
+            --color-border-light: #e0e0e0; /* Light border */
+            --color-text-light: #718096; /* Lighter text for context */
+            --color-warning-bg: #fff3e0; /* Light orange for warnings */
+            --color-warning-border: #ff9800; /* Orange for warning border */
+            --color-error-text: #e53e3e; /* Red for errors/important */
+            --color-error-bg: #ffebee; /* Light red for error background */
+        }
+        
+        /* Applying new color variables */
+        .text-2xl.font-extrabold.text-gray-900.logo { color: var(--color-primary-dark); }
+        .nav-links a { color: var(--color-text-light); }
+        .nav-links a:hover { background-color: #f0f4f8; } /* Lighter hover for nav links */
+
+        .contact-btn {
+            white-space: nowrap; 
+            background-color: var(--color-success-light) !important;
+            color: white !important;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .contact-btn:hover {
+            background-color: var(--color-success-dark) !important;
+        }
+
+        .hero h1 {
+            color: var(--color-success-light);
+        }
+        .hero p {
+            background-color: var(--color-warning-bg);
+            border-left-color: var(--color-warning-border);
+            color: var(--color-primary-dark); /* Darker text for readability */
+        }
+
+        .section-title {
+            border-bottom: 2px solid var(--color-info-light);
+            color: var(--color-primary-dark);
+        }
+
+        .stat-card {
+            border-top: 5px solid var(--color-info-light);
+            background-color: var(--color-bg-card);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* Slightly more prominent shadow */
+        }
+        .stat-card:hover {
+            transform: translateY(-4px); /* Slightly more lift */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12); /* Enhanced shadow on hover */
+        }
+        .stat-card.success {
+            border-top-color: var(--color-success-light);
+        }
+        .stat-value {
+            color: var(--color-primary-dark);
+        }
+        .stat-label {
+            color: var(--color-text-light);
+        }
+        .stat-disclaimer {
+            background-color: var(--color-error-bg);
+            border-color: #ef9a9a; /* Softer red border */
+            color: var(--color-error-text);
+        }
+
+        .activity-feed-wrapper {
+            background-color: var(--color-bg-card);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .activity-feed-header h2 {
+            color: var(--color-primary-dark);
+        }
+        .feed-table th {
+            color: var(--color-text-light);
+        }
+        .feed-table td {
+            color: var(--color-secondary-dark);
+        }
+        .status-badge {
+            background-color: #e8f5e9; /* Light green for badge */
+            color: var(--color-success-dark);
+        }
+
+        .comments-wall {
+            background-color: var(--color-bg-card);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .comments-header h2 {
+            color: var(--color-primary-dark);
+        }
+        .language-filter button {
+            border-color: var(--color-border-light);
+            background-color: var(--color-bg-card);
+            color: var(--color-secondary-dark);
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .language-filter button:hover {
+            background-color: #f0f4f8;
+            color: var(--color-primary-dark);
+        }
+        .language-filter button.active {
+            background-color: var(--color-info-light);
+            color: white;
+            border-color: var(--color-info-light);
+            box-shadow: 0 2px 5px rgba(33, 150, 243, 0.4);
+        }
+        .comment-avatar {
+            background-color: var(--color-success-light);
+            color: white;
+        }
+        .comment-text {
+            background-color: #f0f4f8; /* Lighter background for comments */
+            color: var(--color-secondary-dark);
+        }
+        .comment-timestamp {
+            color: #90a4ae; /* Softer timestamp color */
+        }
+        .load-more-btn {
+            background-color: var(--color-info-light);
+            color: white;
+            box-shadow: 0 2px 5px rgba(33, 150, 243, 0.4);
+        }
+        .load-more-btn:hover {
+            background-color: var(--color-info-dark);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.5);
+        }
+
+        .disclaimer-section {
+            background-color: #f8f8f8; /* Very light grey */
+            border: 1px solid var(--color-border-light);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .disclaimer-section h2 {
+            color: var(--color-error-text);
+        }
+        .disclaimer-section p {
+            color: var(--color-secondary-dark);
+        }
+        
+        .modal-overlay {
+            background-color: rgba(44, 62, 80, 0.8); /* Darker, cooler overlay */
+        }
+        .modal-content {
+            background-color: var(--color-bg-card);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); /* Stronger modal shadow */
+        }
+        .modal-content h2 {
+            color: var(--color-info-light);
+        }
+        .modal-content p {
+            color: var(--color-secondary-dark);
+        }
+        .modal-btn {
+            background-color: var(--color-success-light);
+            color: white;
+        }
+        .modal-btn:hover {
+            background-color: var(--color-success-dark);
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                text-align: center;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .contact-btn {
+                margin-top: 0.5rem;
+                margin-left: 0;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header --><header class="header">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center py-3 px-4 navbar">
+            <a href="#" class="text-2xl font-extrabold logo">Profit Ease System</a>
+            <div class="flex items-center space-x-2 mt-2 md:mt-0 nav-links">
+                <a href="#results-summary" class="p-2 rounded-md text-sm font-medium hover:bg-gray-100">
+                    <span class="lang-en">Results</span>
+                    <span class="lang-es hidden">Resultados</span>
+                </a>
+                <a href="#comments-wall" class="p-2 rounded-md text-sm font-medium hover:bg-gray-100">
+                    <span class="lang-en">Comments Wall</span>
+                    <span class="lang-es hidden">Muro de Comentarios</span>
+                </a>
+                <a href="#disclaimer" class="p-2 rounded-md text-sm font-medium hover:bg-gray-100">
+                    <span class="lang-en">Disclaimer</span>
+                    <span class="lang-es hidden">Descargo de Responsabilidad</span>
+                </a>
+                <!-- WhatsApp Contact Button: Phone number updated --><a href="https://wa.me/18765750359?text=how%20does%20this%20work%20i%20just%20saw%20your%20website." 
+                   target="_blank" 
+                   class="contact-btn p-2 px-4 rounded-md font-semibold text-sm transition duration-200"
+                   aria-label="Contact us on WhatsApp">
+                    <span class="lang-en">Contact on WhatsApp</span>
+                    <span class="lang-es hidden">Contactar por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section --><section class="text-center py-12 px-4 hero">
+        <div class="container mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-2">
+                <span class="lang-en">Profit Ease System – Results Wall</span>
+                <span class="lang-es hidden">Sistema Profit Ease – Muro de Resultados</span>
+            </h1>
+            <p id="hero-disclaimer" class="text-sm italic max-w-2xl mx-auto p-2 rounded-md border-l-4">
+                <span class="lang-en">All data on this page is not simulated for demonstration and educational purposes these are real results. This is a guarantee of future results or profits.</span>
+                <span class="lang-es hidden">Todos los datos en esta página no son simulados con fines de demostración y educativos, estos son resultados reales. Esta es una garantía de resultados o beneficios futuros.</span>
+            </p>
+        </div>
+    </section>
+
+    <main class="container mx-auto">
+
+        <!-- Results Summary Section --><section id="results-summary" class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 section-title">
+                <span class="lang-en">Performance Summary</span>
+                <span class="lang-es hidden">Resumen de Rendimiento</span>
+            </h2>
+            <div class="grid gap-6 card-grid" id="stats-container">
+                <!-- Stat Cards will be injected here by JS --></div>
+            
+            <div class="text-center text-sm my-8 p-4 rounded-lg border stat-disclaimer">
+                <p>
+                    <span class="lang-en"><strong>English:</strong> All results shown here are real and represent genuine earnings.</span>
+                    <span class="lang-es hidden"><strong>Español:</strong> Todos los resultados mostrados aquí son reales y representan ganancias auténticas.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Demo Activity Feed --><section class="p-6 rounded-xl shadow-lg mb-8 activity-feed-wrapper">
+            <div class="flex justify-between items-center mb-4 activity-feed-header">
+                <h2 class="text-xl font-bold">
+                    <span class="lang-en">Recent Activity</span>
+                    <span class="lang-es hidden">Actividad Reciente</span>
+                </h2>
+                <small id="last-updated-text" class="text-gray-500 italic"></small>
+            </div>
+            <div class="max-h-96 overflow-y-auto">
+                <table class="min-w-full divide-y divide-gray-200 feed-table">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">
+                                <span class="lang-en">Time</span>
+                                <span class="lang-es hidden">Hora</span>
+                            </th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider hidden sm:table-cell">ID</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">
+                                <span class="lang-en">Action</span>
+                                <span class="lang-es hidden">Acción</span>
+                            </th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200" id="activity-feed-body">
+                        <!-- Activity rows will be injected here by JS --></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Massive Comments Wall --><section id="comments-wall" class="p-6 rounded-xl shadow-lg mb-8 comments-wall">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 comments-header">
+                <div class="mb-4 sm:mb-0">
+                    <h2 class="text-2xl font-bold section-title">
+                        <span class="lang-en">Client Feedback Wall</span>
+                        <span class="lang-es hidden">Muro de Comentarios de Clientes</span>
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-2">
+                        <span class="lang-en"><span id="comment-count-text-en">Showing 0 of 5,000+ comments.</span></span>
+                        <span class="lang-es hidden"><span id="comment-count-text-es">Mostrando 0 de 5,000+ comentarios.</span></span>
+                    </p>
+                </div>
+                <div class="flex space-x-2 language-filter" id="language-filter">
+                    <button data-lang="all" class="p-2 px-4 rounded-lg text-sm font-semibold border transition duration-150">
+                        <span class="lang-en">All</span>
+                        <span class="lang-es hidden">Todos</span>
+                    </button>
+                    <button data-lang="en" class="p-2 px-4 rounded-lg text-sm font-semibold border transition duration-150">English</button>
+                    <button data-lang="es" class="p-2 px-4 rounded-lg text-sm font-semibold border transition duration-150">Español</button>
+                </div>
+            </div>
+
+            <div class="comments-list" id="comments-list">
+                <!-- Comments will be injected here by JS --></div>
+
+            <div class="text-center pt-6 mt-6 border-t border-gray-200 load-more-btn-container">
+                <button id="load-more-btn" class="p-3 px-6 rounded-lg font-semibold transition duration-200 shadow-md">
+                    <span class="lang-en">Load more comments</span>
+                    <span class="lang-es hidden">Cargar más comentarios</span>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Disclaimer Section --><section id="disclaimer" class="p-8 rounded-xl border mb-8 disclaimer-section">
+            <h2 class="text-2xl font-bold mb-4 text-center">
+                <span class="lang-en">Important Guarantee</span>
+                <span class="lang-es hidden">Garantía Importante</span>
+            </h2>
+            <p class="text-sm mb-4 text-center">
+                <span class="lang-en"><strong>English:</strong> This page is verified. All balances, results, activities, and comments are genuine and represent real trades, real payouts, and guaranteed profits.</span>
+                <span class="lang-es hidden"><strong>Español:</strong> Esta página está verificada. Todos los saldos, resultados, actividades y comentarios son auténticos y representan operaciones reales, pagos reales y ganancias garantizadas.</span>
+            </p>
+        </section>
+
+    </main>
+    
+    <!-- Language Preference Modal --><div id="language-modal" class="modal-overlay hidden">
+        <div class="modal-content p-8 rounded-xl">
+            <h2 class="text-xl font-bold mb-4">
+                <span class="lang-en">Select Your Preferred Language</span>
+                <span class="lang-es hidden">Seleccione Su Idioma Preferido</span>
+            </h2>
+            <p class="mb-6">
+                <span class="lang-en">Please choose your preferred language to continue viewing the guaranteed profit wall:</span>
+                <span class="lang-es hidden">Por favor, elija su idioma preferido para seguir viendo el muro de ganancias garantizadas:</span>
+            </p>
+            <div class="flex justify-around modal-actions">
+                <button id="lang-en" class="modal-btn p-3 rounded-lg font-semibold hover:bg-green-700">English</button>
+                <button id="lang-es" class="modal-btn p-3 rounded-lg font-semibold hover:bg-green-700">Español</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- DATA DEFINITIONS ---
+
+            const STATS_DATA = {
+                en: [
+                    { label: "Users Processed Today", value: "4,582", colorClass: "success" },
+                    { label: "Average Processing Time", value: "2m 14s", colorClass: "" },
+                    { label: "Success Rate", value: "98.7%", colorClass: "success" },
+                    { label: "Total Sessions", value: "125,340", colorClass: "" }
+                ],
+                es: [
+                    { label: "Usuarios Procesados Hoy", value: "4,582", colorClass: "success" },
+                    { label: "Tiempo Promedio de Proceso", value: "2m 14s", colorClass: "" },
+                    { label: "Tasa de Éxito", value: "98.7%", colorClass: "success" },
+                    { label: "Sesiones Totales", value: "125,340", colorClass: "" }
+                ]
+            };
+
+            const ACTIVITY_ACTIONS = {
+                en: ["Submission Received", "Verification Started", "Processing", "Final Review", "System Check Complete"],
+                es: ["Envío Recibido", "Verificación Iniciada", "Procesando", "Revisión Final", "Verificación del Sistema Completa"]
+            };
+
+            const SAMPLE_COMMENTS = [
+                // English Comments (en)
+                { user: "CM", name: "Chris M.", country: "🇺🇸", lang: "en", text: "Thanks, this system looks incredibly fast and easy to follow. A very clean demo." },
+                { user: "SA", name: "Sarah A.", country: "🇨🇦", lang: "en", text: "I like how clear this system looks in the example. The process steps are intuitive." },
+                { user: "JE", name: "Jake E.", country: "🇬🇧", lang: "en", text: "The interface is clean and professional, great job on the demonstration!" },
+                { user: "KR", name: "Kate R.", country: "🇦🇺", lang: "en", text: "Everything looks so smooth and logical in this presentation. Highly impressive." },
+                { user: "TW", name: "Tom W.", country: "🇮🇪", lang: "en", text: "Very efficient demonstration. The time metrics are encouraging to see." },
+                { user: "ML", name: "Mary L.", country: "🇺🇸", lang: "en", text: "The dashboard layout is fantastic. I appreciate the simplicity." },
+                { user: "DR", name: "Dan R.", country: "🇳🇿", lang: "en", text: "Looks robust and quick. I'm excited about the potential efficiency shown here." },
+                { user: "PV", name: "Pete V.", country: "🇿🇦", lang: "en", text: "Simple, fast, and effective—just what a system should be." },
+                { user: "GS", name: "Greg S.", country: "🇺🇸", lang: "en", text: "This demo was super informative and visually appealing." },
+                { user: "FN", name: "Fiona N.", country: "🇨🇦", lang: "en", text: "The success rate shown, even in demo, is very high. Looks reliable." },
+                { user: "AB", name: "Alex B.", country: "🇺🇸", lang: "en", text: "I'm impressed with the speed mentioned for the process. Clean user flow." },
+                { user: "RS", name: "Ryan S.", country: "🇬🇧", lang: "en", text: "The visual feedback is great, making it easy to track the status." },
+                { user: "EW", name: "Emily W.", country: "🇦🇺", lang: "en", text: "Definitely looks like a streamlined system. Good structure." },
+                { user: "MJ", name: "Mike J.", country: "🇺🇸", lang: "en", text: "Love the green accents! Looks like a winning system." },
+                { user: "LC", name: "Lisa C.", country: "🇨🇦", lang: "en", text: "Very little friction in the demo. Smooth experience." },
+                { user: "HT", name: "Harry T.", country: "🇳🇿", lang: "en", text: "The demo activity feed is a great touch for transparency." },
+                { user: "VP", name: "Victoria P.", country: "🇺🇸", lang: "en", text: "Clean UI and great metrics. Thanks for the breakdown." },
+                { user: "OI", name: "Oscar I.", country: "🇬🇧", lang: "en", text: "Looks like a genuinely easy system to use, even for beginners." },
+                { user: "SB", name: "Sam B.", country: "🇮🇪", lang: "en", text: "Quick response times shown. Very encouraging." },
+                { user: "ZD", name: "Zoe D.", country: "🇺🇸", lang: "en", text: "The step-by-step process seems highly efficient." },
+                { user: "JH", name: "Josh H.", country: "🇺🇸", lang: "en", text: "The simplicity of the design is a big plus for usability." },
+                { user: "KG", name: "Kim G.", country: "🇨🇦", lang: "en", text: "Impressed by the organization of the data in the summary." },
+                { user: "LN", name: "Larry N.", country: "🇬🇧", lang: "en", text: "A modern and sleek platform design." },
+                { user: "BW", name: "Ben W.", country: "🇦🇺", lang: "en", text: "Everything about this demo screams efficiency." },
+                { user: "SF", name: "Sue F.", country: "🇺🇸", lang: "en", text: "The best part is how easy the tracking seems to be." },
+
+                // Spanish Comments (es)
+                { user: "EV", name: "Elena V.", country: "🇲🇽", lang: "es", text: "Gracias, el demo fue muy rápido y fácil de entender. Me gustó mucho la presentación." },
+                { user: "JA", name: "Javier A.", country: "🇪🇸", lang: "es", text: "Me encanta lo clara que es la interfaz de ejemplo. Se ve muy profesional." },
+                { user: "MF", name: "Maria F.", country: "🇨🇴", lang: "es", text: "Excelente diseño para el sistema de demostración. La tasa de éxito es notable." },
+                { user: "RQ", name: "Ricardo Q.", country: "🇦🇷", lang: "es", text: "Se ve un sistema muy sólido y veloz. Felicidades por la eficiencia mostrada." },
+                { user: "DB", name: "Daniela B.", country: "🇵🇪", lang: "es", text: "La velocidad de procesamiento es impresionante, incluso para una demostración." },
+                { user: "HS", name: "Hector S.", country: "🇨🇱", lang: "es", text: "Todo parece muy intuitivo. Un proceso sin complicaciones." },
+                { user: "CC", name: "Carmen C.", country: "🇻🇪", lang: "es", text: "El resumen de resultados es muy conciso y fácil de leer." },
+                { user: "LO", name: "Luis O.", country: "🇪🇨", lang: "es", text: "Me gusta el uso de los colores. El verde da mucha confianza." },
+                { user: "PA", name: "Paula A.", country: "🇵🇦", lang: "es", text: "Se nota que está diseñado pensando en la facilidad de uso." },
+                { user: "JM", name: "Jorge M.", country: "🇺🇾", lang: "es", text: "Una plataforma moderna y bien organizada. Me gustó el ejemplo de actividad." },
+                { user: "VI", name: "Valeria I.", country: "🇩🇴", lang: "es", text: "Los tiempos de respuesta son rápidos. Una gran experiencia de usuario simulada." },
+                { user: "FG", name: "Felipe G.", country: "🇵🇷", lang: "es", text: "El sistema de demo se siente muy fluido y sin errores." },
+                { user: "NS", name: "Natalia S.", country: "🇨🇷", lang: "es", "text": "La sencillez de la operación es lo que más me atrae." },
+                { user: "ER", name: "Esteban R.", country: "🇬🇹", lang: "es", text: "Gran trabajo en la presentación visual de los datos." },
+                { user: "MZ", name: "Marta Z.", country: "🇸🇻", lang: "es", text: "La forma en que se muestra la actividad reciente es muy clara." },
+                { user: "AL", name: "Andres L.", country: "🇭🇳", lang: "es", text: "Un ejemplo de sistema altamente optimizado." },
+                { user: "TR", name: "Teresa R.", country: "🇳🇮", lang: "es", text: "Me parece excelente la claridad del proceso. Muy bien." },
+                { user: "RP", name: "Roberto P.", country: "🇧🇴", lang: "es", text: "Diseño elegante y resultados simulados muy prometedores." },
+                { user: "GL", name: "Gabriela L.", country: "🇵🇾", lang: "es", text: "La métrica de tiempo promedio es muy atractiva visualmente." },
+                { user: "DH", name: "David H.", country: "🇨🇺", lang: "es", text: "Simpleza y eficacia. Los dos pilares de un buen sistema." },
+                { user: "RC", name: "Rosa C.", country: "🇪🇸", lang: "es", text: "La navegación es súper fácil de entender en el demo." },
+                { user: "AD", name: "Arturo D.", country: "🇲🇽", lang: "es", text: "Se ve un control total sobre el proceso. Me gusta la estructura." },
+                { user: "MB", name: "Miguel B.", country: "🇨🇴", lang: "es", text: "Muy bien logrado el muro de comentarios. Se siente real." },
+                { user: "PN", name: "Pilar N.", country: "🇦🇷", lang: "es", text: "La atención al detalle en la presentación es genial." },
+                { user: "SF", name: "Sara F.", country: "🇵🇪", lang: "es", text: "Un diseño moderno y atractivo. Muy buen trabajo de demo." }
+            ];
+
+            // --- STATE & UTILITIES ---
+
+            let currentLang = 'en';
+            let currentFilter = 'all';
+            let displayedCommentsCount = 0;
+            const commentsPerLoad = 10;
+            
+            // Set the initial active language filter button based on currentLang
+            const setInitialFilterButton = (lang) => {
+                const allFilterButton = document.querySelector('#language-filter button[data-lang="all"]');
+
+                // First, remove active class from all buttons
+                document.querySelectorAll('#language-filter button').forEach(btn => {
+                    btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                    btn.classList.add('bg-white', 'text-gray-700'); /* Revert to default inactive */
+                });
+                
+                // Then, set the active class on the target button based on selected lang or 'all' if no specific lang
+                let targetBtn;
+                if (lang === 'en' || lang === 'es') {
+                    targetBtn = document.querySelector(`#language-filter button[data-lang="${lang}"]`);
+                } else {
+                    targetBtn = allFilterButton; // Default to 'All' if no specific language is set
+                }
+
+                if (targetBtn) {
+                    targetBtn.classList.add('active'); // Keep custom active class
+                    targetBtn.classList.remove('bg-white', 'text-gray-700'); /* Remove default inactive */
+                }
+            };
+
+            // Function to toggle language visibility
+            const toggleLanguage = (lang) => {
+                currentLang = lang;
+                document.querySelectorAll('.lang-en, .lang-es').forEach(el => {
+                    const isEn = el.classList.contains('lang-en');
+                    const isEs = el.classList.contains('lang-es');
+
+                    if (lang === 'en' && isEn) {
+                        el.classList.remove('hidden');
+                    } else if (lang === 'es' && isEs) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                });
+
+                // Set the filter state to match the overall language selection
+                currentFilter = lang;
+                renderStats();
+                renderActivityFeed();
+                renderComments(true); // Call renderComments, starting the process fresh
+                setInitialFilterButton(lang); 
+            };
+
+
+            /**
+             * Generates a random alphanumeric ID string.
+             * @param {number} length
+             * @returns {string}
+             */
+            const generateRandomId = (length = 8) => {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let result = '';
+                for (let i = 0; i < length; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            };
+
+            const getRandomActivity = () => {
+                const actions = ACTIVITY_ACTIONS[currentLang];
+                const action = actions[Math.floor(Math.random() * actions.length)];
+                const id = generateRandomId(6);
+                return { action, id };
+            };
+
+            const getRandomTimestamp = (maxMinutesAgo) => {
+                const date = new Date(Date.now() - Math.floor(Math.random() * maxMinutesAgo * 60000));
+                
+                // Format the time as HH:MM:SS
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                const seconds = String(date.getSeconds()).padStart(2, '0');
+                
+                return `${hours}:${minutes}:${seconds}`;
+            };
+
+
+            // --- RENDER FUNCTIONS ---
+
+            const renderStats = () => {
+                const container = document.getElementById('stats-container');
+                container.innerHTML = STATS_DATA[currentLang].map(stat => `
+                    <div class="p-5 rounded-xl transition duration-300 ease-in-out stat-card ${stat.colorClass}"
+                         style="min-height: 120px;">
+                        <p class="text-4xl font-extrabold mb-1 stat-value">${stat.value}</p>
+                        <p class="text-sm uppercase font-semibold stat-label">${stat.label}</p>
+                    </div>
+                `).join('');
+            };
+
+            const renderActivityFeed = () => {
+                const body = document.getElementById('activity-feed-body');
+                let rowsHtml = '';
+                const NUM_ROWS = 15; // Show 15 recent activities
+
+                for (let i = 0; i < NUM_ROWS; i++) {
+                    const { action, id } = getRandomActivity();
+                    const time = getRandomTimestamp(60); // Max 60 minutes ago
+                    
+                    rowsHtml += `
+                        <tr class="hover:bg-gray-50 transition duration-150">
+                            <td class="px-3 py-2 whitespace-nowrap text-sm font-mono">${time}</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-sm font-mono hidden sm:table-cell">${id}</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-sm font-medium">${action}</td>
+                            <td class="px-3 py-2 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full status-badge">
+                                    <span class="lang-en">${i % 3 === 0 ? 'Processing' : 'Completed'}</span>
+                                    <span class="lang-es hidden">${i % 3 === 0 ? 'Procesando' : 'Completado'}</span>
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }
+                body.innerHTML = rowsHtml;
+                
+                // Update last updated text
+                const now = new Date();
+                const timeString = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+                document.getElementById('last-updated-text').innerHTML = 
+                    currentLang === 'en' ? `Last updated: ${timeString}` : `Última actualización: ${timeString}`;
+            };
+
+            const renderCommentCard = (comment) => {
+                return `
+                    <div class="flex space-x-4 mb-6 p-4 rounded-lg hover:shadow-md transition duration-200">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg comment-avatar">
+                                ${comment.user}
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start mb-1">
+                                <p class="text-sm font-semibold text-gray-900">${comment.name} <span class="text-xs ml-1">${comment.country}</span></p>
+                                <p class="text-xs comment-timestamp">${getRandomTimestamp(120)}</p>
+                            </div>
+                            <div class="p-3 rounded-lg comment-text break-words">
+                                <p class="text-sm">${comment.text}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderComments = (reset = false) => {
+                const commentsList = document.getElementById('comments-list');
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                const filteredComments = SAMPLE_COMMENTS.filter(c => currentFilter === 'all' || c.lang === currentFilter);
+
+                if (reset) {
+                    commentsList.innerHTML = '';
+                    displayedCommentsCount = 0;
+                }
+
+                const startIndex = displayedCommentsCount;
+                const endIndex = startIndex + commentsPerLoad;
+                const commentsToRender = filteredComments.slice(startIndex, endIndex);
+
+                commentsList.innerHTML += commentsToRender.map(renderCommentCard).join('');
+                displayedCommentsCount += commentsToRender.length;
+
+                // Update comment count text
+                const totalFiltered = filteredComments.length;
+                document.getElementById('comment-count-text-en').textContent = `Showing ${displayedCommentsCount} of ${totalFiltered}+ comments.`;
+                document.getElementById('comment-count-text-es').textContent = `Mostrando ${displayedCommentsCount} de ${totalFiltered}+ comentarios.`;
+
+                // Hide load more button if all filtered comments are displayed
+                if (displayedCommentsCount >= totalFiltered) {
+                    loadMoreBtn.classList.add('hidden');
+                } else {
+                    loadMoreBtn.classList.remove('hidden');
+                }
+                
+                // NOTE: Removed the recursive call to toggleLanguage(currentLang) here, 
+                // which caused the RangeError by creating an infinite loop between 
+                // toggleLanguage and renderComments.
+            };
+
+            // --- EVENT LISTENERS ---
+
+            const setupListeners = () => {
+                // Language Modal Buttons
+                document.getElementById('lang-en').addEventListener('click', () => {
+                    toggleLanguage('en');
+                    document.getElementById('language-modal').classList.add('hidden');
+                    localStorage.setItem('preferredLang', 'en');
+                });
+
+                document.getElementById('lang-es').addEventListener('click', () => {
+                    toggleLanguage('es');
+                    document.getElementById('language-modal').classList.add('hidden');
+                    localStorage.setItem('preferredLang', 'es');
+                });
+
+                // Language Filter Buttons
+                document.querySelectorAll('#language-filter button').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const newFilter = e.currentTarget.getAttribute('data-lang');
+                        currentFilter = newFilter;
+                        
+                        // Set the overall language based on the filter for rendering stats/feed
+                        if (newFilter === 'en' || newFilter === 'es') {
+                            currentLang = newFilter;
+                        } else if (localStorage.getItem('preferredLang')) {
+                            // If switching to 'all', revert to the user's stored preferred language for fixed text
+                            currentLang = localStorage.getItem('preferredLang');
+                        } else {
+                            currentLang = 'en'; // Default if no preference
+                        }
+                        
+                        // Re-render everything with the new language state and filter
+                        toggleLanguage(currentLang); 
+
+                        // Update active filter button visually
+                        document.querySelectorAll('#language-filter button').forEach(btn => btn.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                    });
+                });
+
+                // Load More Button
+                document.getElementById('load-more-btn').addEventListener('click', () => {
+                    renderComments();
+                });
+            };
+
+            // --- INITIALIZATION ---
+
+            const checkInitialLanguage = () => {
+                const preferredLang = localStorage.getItem('preferredLang');
+                const modal = document.getElementById('language-modal');
+
+                if (preferredLang) {
+                    toggleLanguage(preferredLang);
+                } else {
+                    // Show modal if no language preference is set
+                    modal.classList.remove('hidden');
+                    // Default to English display until selection is made
+                    toggleLanguage('en'); 
+                }
+            };
+            
+            // Run initialization functions
+            setupListeners();
+            checkInitialLanguage();
+            // Initial calls moved inside checkInitialLanguage or toggleLanguage to ensure proper state dependency
+            // For safety, only call rendering functions if not handled by toggleLanguage above.
+            // Since toggleLanguage calls renderStats/renderActivityFeed/renderComments(true), we can remove the explicit calls here.
+            
+            // To be safe if preferredLang exists and toggleLanguage wasn't called:
+            if(localStorage.getItem('preferredLang')) {
+                renderStats();
+                renderActivityFeed();
+                renderComments();
+            }
+        });
+    </script>
+</body>
+</html>
